@@ -105,8 +105,3 @@ After choosing a backup folder, the program uses this structure:
 - Paths are built with Windows backslashes, so the app is intended for Windows.
 - The selected backup folder must be writable by the current user.
 - Long copy operations run in the GUI thread, so the window may freeze until copying finishes.
-- Old backup folders with previous names (`PELNA`, `PRZYROSTOWA`, `ROZNICOWA`) are not used anymore.
-
-## Credits
-
-The GUI and splash screen were made with AI assistance ("GUI and splash screen made by AI").
