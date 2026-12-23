@@ -1,22 +1,20 @@
-# easy-back-up
-easy back up
 # Backup Copies
 
 A small Windows desktop app written in Python with Tkinter for making backups of a folder.
 It supports three backup types: **full**, **incremental** and **differential** (the differential
 option stores only the most recently changed file).
 
-The app has a simple GUI, a short splash screen and a message log.
+The app has a modern dark-themed GUI, an animated splash screen and an activity log.
 
 ## Features
 
-- Graphical interface (Tkinter) with folder pickers
+- Modern dark-themed GUI (Tkinter) with rounded buttons, color-coded log and folder pickers
 - Full backup: copies the whole source folder
 - Incremental backup: copies files that are new or changed since the last backup state
 - Differential backup: copies only the last changed/new file compared with the full backup
 - Keeps file dates thanks to `shutil.copy2`
 - Message log in the window and error dialogs (`messagebox`)
-- Splash screen shown for about 2.5 seconds at startup
+- Animated splash screen with fade-in and loading bar shown for about 2.5 seconds at startup
 
 ## Requirements
 
@@ -28,10 +26,9 @@ The app has a simple GUI, a short splash screen and a message log.
 ## Project structure
 
 ```
-output/
-├── back-up-auto.py   # main program (GUI + backup logic)
-├── README.md         # this file
-└── main/             # optional prebuilt Windows bundle (exe + backup.py + _internal/)
+back-up-auto.py   # main program (GUI + backup logic)
+README.md         # this file
+.gitignore        # ignored local files
 ```
 
 ## How to run
@@ -45,14 +42,14 @@ You can also run it from PyCharm or double-click the file if Python is associate
 ## How to use
 
 1. Wait for the splash screen to close.
-2. Click **Choose source folder...** and select the folder you want to back up.
-3. Click **Choose backup folder...** and select where the backups will be stored.
+2. Click **Choose folder** in the **SOURCE FOLDER** card and select the folder you want to back up.
+3. Click **Choose folder** in the **BACKUP FOLDER** card and select where the backups will be stored.
    The folder is created if it does not exist.
-4. Click one of the buttons:
+4. Click one of the colored buttons in the **RUN BACKUP** section:
    - **Full backup**
    - **Incremental backup**
    - **Differential backup**
-5. Watch the **Messages:** log at the bottom of the window.
+5. Watch the **ACTIVITY LOG** at the bottom of the window.
 6. Click **Exit** to close the app.
 
 Incremental and differential backups need an existing full backup (`FULL` folder).
@@ -105,3 +102,4 @@ After choosing a backup folder, the program uses this structure:
 - Paths are built with Windows backslashes, so the app is intended for Windows.
 - The selected backup folder must be writable by the current user.
 - Long copy operations run in the GUI thread, so the window may freeze until copying finishes.
+- Old backup folders with previous names (`PELNA`, `PRZYROSTOWA`, `ROZNICOWA`) are not used anymore.
